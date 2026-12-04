@@ -1,0 +1,14 @@
+# python src/prepare_data.py [data.<key>=...]
+defaults:
+  - data: collide2v
+  - preprocess: default
+  - _self_
+
+# Where the dataset is written: data/ in the repository, or $ORBIT_DATA_DIR.
+data_dir: ${oc.env:ORBIT_DATA_DIR,${oc.env:PROJECT_ROOT}/data}
+
+hydra:
+  run: {dir: "${oc.env:PROJECT_ROOT}/logs/${hydra.job.name}/${now:%Y-%m-%d_%H-%M-%S}"}
+  sweep:
+    dir: ${oc.env:PROJECT_ROOT}/logs/${hydra.job.name}/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}

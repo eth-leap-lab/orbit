@@ -1,0 +1,44 @@
+# Which part of COLLIDE-2V to use. To change it, copy this file under a new name with a
+# new label and select it with data=<name>.
+_target_: src.data.datamodule.Collide2vDataModule
+
+# Folder name of the dataset. New processes, events, seed or fields need a new label.
+label: starter_v1
+
+# The Parquet files (only ever read), one folder per process.
+source_dir: ${oc.env:COLLIDE_DATASET_DIR,/eos/project/f/foundational-model-dataset/samples/production_final}
+data_dir: ${data_dir}
+# The files chosen for each split; committed, so that everyone has the same events.
+splits_dir: ${oc.env:PROJECT_ROOT}/splits
+
+# TODO: placeholder until the subset is decided. Name -> folder in source_dir.
+processes:
+  minbias: minbias
+  qcd: QCD_HT100to250
+  dy: DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8
+  top: tt0123j_5f_ckm_LO_MLM_hadronic
+  hh4b: HH_4b
+
+# Events per split and process. Whole files are used, so there can be a few more on disk.
+split_counts:
+  train: {minbias: 100_000, qcd: 100_000, dy: 100_000, top: 100_000}
+  val: {minbias: 20_000, qcd: 20_000, dy: 20_000, top: 20_000}
+  test: {minbias: 20_000, qcd: 20_000, dy: 20_000, top: 20_000, hh4b: 20_000}
+seed: 42
+
+particles:
+  # L1T_PUPPIPart (trigger level) or FullReco_PUPPIPart (offline; then topk: 512).
+  collection: L1T_PUPPIPart
+  # Field -> column of the collection. pt first: particles are sorted by it.
+  fields: {pt: PT, eta: Eta, phi: Phi, pdgId: PID, d0: D0, dz: DZ, puppiWeight: PuppiW}
+  # Keep only particles where this column is > 0: the files also hold everything that
+  # PUPPI rejected, with weight 0. null = keep all.
+  require: PuppiW
+  # Slots per event; events with more particles lose the softest (reported when building).
+  topk: 320
+
+# The loader
+batch_size: 512
+num_workers: 4
+buffer_size: 20_000  # events in the shuffle buffer, per worker
+preprocess: ${preprocess}  # null = batches in physical units

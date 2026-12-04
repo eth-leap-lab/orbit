@@ -1,0 +1,4 @@
+# Example tokenizer: equal-width bins per field (pt in log pt, so 0.05 = 5 %).
+_target_: src.tokenization.uniform.UniformTokenizer
+steps: {pt: 0.05, eta: 0.02, phi: 0.02, d0: 0.1, dz: 1.0, puppiWeight: 0.05}
+categories: ${preprocess.categories}

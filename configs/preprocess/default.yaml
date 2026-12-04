@@ -1,0 +1,16 @@
+# Field -> [transform, normaliser], applied in this order.
+#   transform:  identity, log1p, trig (sin and cos), onehot
+#   normaliser: none, standard (mean, std), robust (median, IQR), minmax
+fields:
+  pt: [log1p, robust]
+  eta: [identity, robust]
+  phi: [trig, none]
+  pdgId: [onehot, none]
+  d0: [identity, standard]
+  dz: [identity, standard]
+  puppiWeight: [identity, none]
+
+# The values of each one-hot field; any other value is an error. 0 = neutral hadron.
+categories:
+  pdgId: [-3334, -3312, -3222, -3112, -2212, -321, -211, -13, -11, 0,
+          11, 13, 22, 211, 321, 2212, 3112, 3222, 3312, 3334, 5222]

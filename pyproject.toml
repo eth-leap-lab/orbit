@@ -1,0 +1,44 @@
+[project]
+name = "orbit"
+version = "0.1.0"
+description = "Tokenization studies on COLLIDE-2V"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.14.1",
+  "lightning>=2.5",
+  "hydra-core==1.3.2",
+  "rootutils",
+  "numpy>=2",
+  "awkward>=2.7.3",
+  "pyarrow>=19",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "ipykernel"]
+
+# The code is imported as `src` from the repository root, not installed.
+[tool.uv]
+package = false
+
+# CUDA 13 wheels, as the NGT pods have
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[tool.pytest.ini_options]
+testpaths = "tests"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/*.py" = ["E402"]  # rootutils.setup_root() comes before `import src`

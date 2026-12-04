@@ -1,0 +1,17 @@
+# python src/tokenize_events.py tokenizer=<name> [tokenizer.<key>=...]
+defaults:
+  - prepare_data
+  - tokenizer: uniform
+  - _self_
+
+# Events per class the tokenizer is fitted on, and checked on.
+fit_events: 20_000
+check_events: 5_000
+
+# A saved tokenizer (tokenizer.save) to use instead of fitting one.
+load: null
+
+# true: also write token ids and decoded particles of every event, to
+# <data_dir>/<data.label>_tok_<tokenizer name>.
+export: false
+overwrite: false

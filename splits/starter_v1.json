@@ -1,0 +1,146 @@
+{
+  "settings": {
+    "processes": {
+      "minbias": "minbias",
+      "qcd": "QCD_HT100to250",
+      "dy": "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8",
+      "top": "tt0123j_5f_ckm_LO_MLM_hadronic",
+      "hh4b": "HH_4b"
+    },
+    "split_counts": {
+      "train": {
+        "minbias": 100000,
+        "qcd": 100000,
+        "dy": 100000,
+        "top": 100000
+      },
+      "val": {
+        "minbias": 20000,
+        "qcd": 20000,
+        "dy": 20000,
+        "top": 20000
+      },
+      "test": {
+        "minbias": 20000,
+        "qcd": 20000,
+        "dy": 20000,
+        "top": 20000,
+        "hh4b": 20000
+      }
+    },
+    "seed": 42
+  },
+  "files": {
+    "minbias": {
+      "train": [
+        "minbias-NEVENT10000-RS59003889.parquet",
+        "minbias-NEVENT10000-RS59005489.parquet",
+        "minbias-NEVENT10000-RS59004885.parquet",
+        "minbias-NEVENT10000-RS59007905.parquet",
+        "minbias-NEVENT10000-RS59005374.parquet",
+        "minbias-NEVENT10000-RS59003425.parquet",
+        "minbias-NEVENT10000-RS59003540.parquet",
+        "minbias-NEVENT10000-RS59006270.parquet",
+        "minbias-NEVENT10000-RS59009823.parquet",
+        "minbias-NEVENT10000-RS59009546.parquet"
+      ],
+      "val": [
+        "minbias-NEVENT10000-RS59003698.parquet",
+        "minbias-NEVENT10000-RS59006538.parquet"
+      ],
+      "test": [
+        "minbias-NEVENT10000-RS59004922.parquet",
+        "minbias-NEVENT10000-RS59004264.parquet"
+      ]
+    },
+    "qcd": {
+      "train": [
+        "QCD_HT100to250-NEVENT5000-RS63003354.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63003049.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63000977.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63001452.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63002605.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63002410.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63003046.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63002055.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63003233.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63002828.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63003669.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63000905.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63002729.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63001081.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63001166.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63001132.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63001303.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63003578.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63003031.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63001535.parquet"
+      ],
+      "val": [
+        "QCD_HT100to250-NEVENT5000-RS63001070.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63003078.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63002403.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63002689.parquet"
+      ],
+      "test": [
+        "QCD_HT100to250-NEVENT5000-RS63002202.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63003322.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63001214.parquet",
+        "QCD_HT100to250-NEVENT5000-RS63001067.parquet"
+      ]
+    },
+    "dy": {
+      "train": [
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69001707.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000268.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69001664.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000615.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000639.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69001649.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000237.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69001784.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000682.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000588.parquet"
+      ],
+      "val": [
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000845.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000965.parquet"
+      ],
+      "test": [
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000960.parquet",
+        "DYJetsToLL_M-50_13TeV-madgraphMLM-pythia8-NEVENT10000-RS69000847.parquet"
+      ]
+    },
+    "top": {
+      "train": [
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28001361.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28000844.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28001991.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28000807.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28001831.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28002109.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28001828.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28000105.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28000737.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28002470.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28002499.parquet"
+      ],
+      "val": [
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28000842.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28002653.parquet"
+      ],
+      "test": [
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28001414.parquet",
+        "tt0123j_5f_ckm_LO_MLM_hadronic-NEVENT10000-RS28001116.parquet"
+      ]
+    },
+    "hh4b": {
+      "train": [],
+      "val": [],
+      "test": [
+        "HH_4b-NEVENT10000-RS20000606.parquet",
+        "HH_4b-NEVENT10000-RS20001624.parquet"
+      ]
+    }
+  }
+}
