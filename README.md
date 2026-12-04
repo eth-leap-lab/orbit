@@ -58,8 +58,9 @@ that all tokenizers can be compared. What happens in between is up to you.
 
 ## Train a network
 
-The loader gives preprocessed batches (settings:
-[configs/preprocess/default.yaml](configs/preprocess/default.yaml)):
+The loader preprocesses the batches while loading, so there is no preprocessed copy on disk
+and new settings ([configs/preprocess/default.yaml](configs/preprocess/default.yaml)) apply
+right away:
 
 ```python
 import rootutils
