@@ -1,0 +1,3 @@
+# A trained network is needed (src/train_model.py): load=<tokenizer file>.
+_target_: src.tokenization.vqvae.VQVAETokenizer
+batch_size: 256

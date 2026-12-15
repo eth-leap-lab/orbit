@@ -1,0 +1,23 @@
+# Input of the VQ-VAE: 7 kinematic columns, then the particle class as 8 one-hot columns.
+fields:
+  pt: [log1p, robust]
+  eta: [identity, robust]
+  phi: [trig, none]
+  # log1p: otherwise a few displaced particles dominate the squared error.
+  d0: [log1p, standard]
+  dz: [identity, standard]
+  puppiWeight: [identity, none]
+  pdgId: [onehot, none]
+
+# The 8 classes of the CMS L1 samples. Hadrons go by charge, which is not always the sign
+# of the pdgId: 3112, 3312 and 3334 are negative. Any other pdgId is an error.
+categories:
+  pdgId:
+    - [0]  # neutral hadron (130 in the CMS samples)
+    - [22]  # photon
+    - [-211, -321, -2212, -3222, 3112, 3312, 3334]  # negative hadron
+    - [211, 321, 2212, 3222, 5222, -3112, -3312, -3334]  # positive hadron
+    - [11]  # electron
+    - [-11]  # positron
+    - [13]  # muon
+    - [-13]  # antimuon
