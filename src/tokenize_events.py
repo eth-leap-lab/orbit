@@ -20,8 +20,10 @@ def report(original, decoded, meta: dict) -> None:
     print(f"{meta['method']}: codebook {meta['codebook']}, {bits} bits per token")
     print(f"particles per event: {original.n.mean():.1f} -> {decoded.n.mean():.1f}")
     if meta["order_preserving"]:
-        for field, v in original.values.items():
-            diff = np.abs(decoded.values[field] - v)[original.mask]
+        for field, v in decoded.values.items():
+            diff = np.abs(v - original.values[field])[original.mask]
+            if field == "phi":
+                diff = np.minimum(diff, 2 * np.pi - diff)
             print(f"  {field:12s} mean |decoded - original| = {diff.mean():.4g}")
 
 

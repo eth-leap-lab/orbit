@@ -27,7 +27,8 @@ class Tokenizer(ABC):
     def encode(self, particles: Particles) -> np.ndarray: ...
 
     @abstractmethod
-    def decode(self, ids: np.ndarray) -> Particles: ...
+    def decode(self, ids: np.ndarray) -> Particles:
+        """Fields the tokenizer does not reconstruct are left out of `values`."""
 
     @abstractmethod
     def meta(self) -> dict:

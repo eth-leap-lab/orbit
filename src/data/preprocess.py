@@ -43,12 +43,16 @@ class Preprocessor:
                 raise ValueError(f"{name} is one-hot but has no categories.")
         self.scales: dict[str, tuple[float, float]] = {}
 
+    def _groups(self, field: str) -> list[list]:
+        """The values of each one-hot column; a category can be one value or a list."""
+        return [c if isinstance(c, list) else [c] for c in self.categories[field]]
+
     def _names(self, field: str) -> list[str]:
         transform = self.fields[field][0]
         if transform == "trig":
             return [f"{field}_sin", f"{field}_cos"]
         if transform == "onehot":
-            return [f"{field}_is_{c}" for c in self.categories[field]]
+            return [f"{field}_is_{g[0]}" for g in self._groups(field)]
         return [field]
 
     @property
@@ -63,12 +67,14 @@ class Preprocessor:
         elif transform == "trig":
             return torch.stack((x.sin(), x.cos()), dim=-1)
         elif transform == "onehot":
-            cats = torch.tensor(self.categories[field], dtype=x.dtype, device=x.device)
-            match = x[:, None] == cats
+            groups = self._groups(field)
+            values = torch.tensor([v for g in groups for v in g], dtype=x.dtype, device=x.device)
+            column = torch.tensor([i for i, g in enumerate(groups) for _ in g], device=x.device)
+            match = x[:, None] == values
             if not match.any(dim=1).all():
                 unknown = x[~match.any(dim=1)].unique().tolist()
                 raise ValueError(f"{field} has values {unknown} outside its categories.")
-            return F.one_hot(match.int().argmax(dim=1), len(cats)).to(x.dtype)
+            return F.one_hot(column[match.int().argmax(dim=1)], len(groups)).to(x.dtype)
         return x[:, None]
 
     def _backward(self, field: str, y: torch.Tensor) -> torch.Tensor:
@@ -79,8 +85,8 @@ class Preprocessor:
         if transform == "trig":
             return torch.atan2(y[:, 0], y[:, 1])
         if transform == "onehot":
-            cats = torch.tensor(self.categories[field], dtype=y.dtype, device=y.device)
-            return cats[y.argmax(dim=1)]
+            first = [g[0] for g in self._groups(field)]
+            return torch.tensor(first, dtype=y.dtype, device=y.device)[y.argmax(dim=1)]
         return y[:, 0]
 
     def fit(self, particles: Particles) -> "Preprocessor":
@@ -103,11 +109,13 @@ class Preprocessor:
         out[mask] = flat
         return out
 
-    def inverse(self, x: torch.Tensor, mask) -> Particles:
+    def inverse(self, x: torch.Tensor, mask, fields: list[str] | None = None) -> Particles:
+        """fields: those x has columns for, in the order of `columns` (default: all)."""
         mask = torch.as_tensor(mask, device=x.device)
         flat = x.detach()[mask]
         values, start = {}, 0
-        for field, (shift, scale) in self.scales.items():
+        for field in fields or self.scales:
+            shift, scale = self.scales[field]
             width = len(self._names(field))
             y = self._backward(field, flat[:, start : start + width] * scale + shift)
             full = np.zeros(tuple(mask.shape), np.float32)
